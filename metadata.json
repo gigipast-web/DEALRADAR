@@ -1,0 +1,6 @@
+{
+  "name": "PromoRadar - Shazam des Réductions en Magasin",
+  "description": "L'application universelle qui détecte automatiquement votre magasin dès l'entrée, affiche toutes les promotions, compare les prix en direct et centralise vos cartes de fidélité.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
