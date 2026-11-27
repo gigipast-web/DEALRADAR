@@ -29,6 +29,8 @@ import { ShoppingListModal } from './components/ShoppingListModal';
 import { StoreSwitcherModal } from './components/StoreSwitcherModal';
 import { InternationalHubModal } from './components/InternationalHubModal';
 import { BrandNamingModal } from './components/BrandNamingModal';
+import { MediaKitModal } from './components/MediaKitModal';
+import { PWAInstallButton, OfflineIndicator } from './components/PWAInstallButton';
 import { 
   Radio, 
   Tag, 
@@ -40,7 +42,8 @@ import {
   Info,
   ShieldCheck,
   CheckCircle2,
-  Globe2
+  Globe2,
+  Image as ImageIcon
 } from 'lucide-react';
 import { triggerHaptic } from './utils/barcodeGenerator';
 
@@ -64,6 +67,7 @@ export default function App() {
   const [isStoreSwitcherOpen, setIsStoreSwitcherOpen] = useState(false);
   const [isInternationalModalOpen, setIsInternationalModalOpen] = useState(false);
   const [isBrandNamingOpen, setIsBrandNamingOpen] = useState(false);
+  const [isMediaKitOpen, setIsMediaKitOpen] = useState(false);
 
   const handleSelectBrandName = (name: string, tagline: string) => {
     setBrandName(name);
@@ -246,13 +250,23 @@ export default function App() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap justify-end">
+            <PWAInstallButton brandName={brandName} />
+
             <button
               onClick={() => setIsBrandNamingOpen(true)}
               className="flex items-center gap-1.5 font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg border border-amber-300 transition-colors cursor-pointer shadow-2xs"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>🇺🇸 Quel nom en anglais US ?</span>
+            </button>
+
+            <button
+              onClick={() => setIsMediaKitOpen(true)}
+              className="flex items-center gap-1.5 font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200/80 hover:bg-indigo-100 transition-colors cursor-pointer"
+            >
+              <ImageIcon className="w-3.5 h-3.5" />
+              <span>Visuel & Pub</span>
             </button>
 
             <button
@@ -396,6 +410,12 @@ export default function App() {
         onSelectBrandName={handleSelectBrandName}
       />
 
+      <MediaKitModal
+        isOpen={isMediaKitOpen}
+        onClose={() => setIsMediaKitOpen(false)}
+        brandName={brandName}
+      />
+
       {/* Clean Footer */}
       <footer className="mt-auto border-t border-slate-200 bg-white text-slate-600 text-xs py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -423,6 +443,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <OfflineIndicator />
 
     </div>
   );
